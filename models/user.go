@@ -83,6 +83,10 @@ func (u *User) UpdateAvatar() error {
 }
 
 func DeleteOldAvatar(avatarURL string) error {
+	if avatarURL == "" {
+		return nil
+	}
+
 	// Extract the filename from the avatar URL
 	filename := filepath.Base(avatarURL)
 
